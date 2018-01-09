@@ -34,38 +34,18 @@ Ep.Server.SetHandler(0, message =>
 Sending a message which expects a response
 
 ``` C#
-// ------------------------------------------------------
-// 1. Send a message and wait for a response
-Ep.Client.Send(1, writer => writer.Write(20), response =>
+// 1. Send the message
+Ep.Client.Send(1, writer => writer.Write("Text"), response =>
 {
     // 3. Response received
-    if (response.Status != ResponseStatus.Success)
-    {
-        // Something went wrong
-        var error = response.ToString();
-        Debug.LogError("Error: " + error);
-        return;
-    }
-
-    Debug.Log("Successfully registered");
+    Debug.Log("Response received: " + response.Status + " " +  response.ToString());
 });
-            
-// ------------------------------------------------------
-// Register a handler
+
+// Register handler
 Ep.Server.SetHandler(1, message =>
 {
-    // 2. This is called when server receives a message
-    var age = message.Reader.ReadInt32();
-
-    if (age < 18)
-    {
-        // Respond with failed status
-        message.Respond(ResponseStatus.Failed, "You're too young");
-        return;
-    }
-
-    // Respond with successful status
-    message.Respond(ResponseStatus.Success);
+    // 2. Receive the message and respond
+    message.Respond(ResponseStatus.Success, "Response text");
 });
 ```
 
