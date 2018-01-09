@@ -61,7 +61,7 @@ Ep.Server.ClientJoined += peer =>
     // A new client has joined, so we can send it a message
     peer.Send(0, writer => writer
         .Write("Username")  // You can pack as many different values as you need
-        .Write(Vector3.up)  // Even vectors
+        .Write(Vector3.up)  // Like vectors
         .Write(10));        // Or numbers
 };
 
