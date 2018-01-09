@@ -8,8 +8,9 @@ Why would you use it?
  * Allows replying to messages direcly (my favorite)
  * Messages can be built on the fly
  * Allows multiple handlers for the same message
- * It makes your code **beautiful**
  * Uses same transportation method as Unet HLAPI messages
+ * It makes your code **beautiful** (check out the examples)
+ * It's small, robust and performant
 
 ## How it works?
 
