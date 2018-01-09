@@ -51,7 +51,7 @@ Ep.Server.SetHandler(1, message =>
 
 ### From Server To Client
 
-There can be many players connected to a server, so sending methods to them is not as straightforward. Each player is represented by `EpPeer` instance, which has the necessary `Send` methods to send messages to them.
+There can be many players connected to a server, so you'll need to send messages to them directly. Each player is represented by `EpPeer` instance, which has the necessary `Send` methods to send messages to them.
 
 ``` C#
 // --------------------------------------------------------
