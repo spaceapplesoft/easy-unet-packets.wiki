@@ -5,8 +5,8 @@
 Easy Packets (**EP**) is an Unity asset which makes it a bit more convenient to send and handle messages in your Unet HLAPI applications. I've been using and enjoying it for more than a year and thought that maybe other people would find it useful too.
 
 Why would you use it?
- * Allows replying to messages direcly (my favorite)
- * Messages can be built on the fly
+ * Allows **replying** to messages directly (my favorite)
+ * Messages can be **created on the fly**
  * Allows multiple handlers for the same message
  * Uses same transportation method as Unet HLAPI messages
  * It makes your code **beautiful** (check out the examples)
