@@ -68,3 +68,30 @@ Ep.Server.SetHandler(1, message =>
     message.Respond(ResponseStatus.Success);
 });
 ```
+
+### From Server To Client
+
+There can be many players connected to a server, so sending methods to them is not as straightforward. Each player is represented by `EpPeer` instance, which has the necessary `Send` methods to send messages to them.
+
+``` C#
+// --------------------------------------------------------
+// Listen to event
+Ep.Server.ClientJoined += peer =>
+{
+    // A new client has joined, so we can send it a message
+    peer.Send(0, writer => writer
+        .Write("Username")  // You can pack as many different values as you need
+        .Write(Vector3.up)  // Even vectors
+        .Write(10));        // Or numbers
+};
+
+// --------------------------------------------------------
+// Handle message on the client
+Ep.Client.SetHandler(0, message =>
+{
+    // Message received, let's handle it and read all the data
+    var username = message.Reader.ReadString();
+    var position = message.Reader.ReadVector3();
+    var health = message.Reader.ReadInt32();
+});
+```
