@@ -19,6 +19,7 @@ Sending a simple message
 
 ``` C#
 // Send a regular message from client to server
+// (there are more overloaded methods for Send. Make sure to check them out)
 Ep.Client.Send(0, writer => writer.Write("Text message"));
 
 // Handle the message on server
