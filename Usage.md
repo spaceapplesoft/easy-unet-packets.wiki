@@ -125,3 +125,71 @@ Ep.Server.SetHandler(5, message =>
     Debug.Log("User is trying to register: " + packet.Username);
 });
 ```
+
+### Peer State
+
+When server receives all kinds of messages, sooner or later, you'll need to change or save the state of the peer - for example, when a player picks a username, it's good to be able to save it and use it when you want to spawn a client.
+
+#### Simple string-key'ed property
+
+``` C#
+// Handle a message from client
+// We can imagine this to be "identification" request
+Ep.Server.SetHandler(6, message =>
+{
+    // Get the client who send the message
+    var peer = message.Peer;
+
+    // Read the username from the message
+    var username = message.Reader.ReadString();
+
+    // Save the username 
+    peer.State.Set("username", username);
+
+});
+
+// Handle another message from client
+Ep.Server.SetHandler(7, message =>
+{
+    // Get the client who send the message
+    var peer = message.Peer;
+
+    // Get its username (if user has identified before)
+    var username = message.Peer.State.Get<string>("username");
+});
+```
+
+#### Or you can use an object as state
+
+First, create a class which will represent the state
+
+``` C#
+/// <summary>
+/// Custom object for player state
+/// </summary>
+public class MyPlayerState
+{
+    public string Username { get; set; }
+    public int SkinId { get; set; }
+    public Dictionary<string, string> OtherValues { get; set; }
+
+    public MyPlayerState()
+    {
+        OtherValues = new Dictionary<string, string>();
+    }
+}
+```
+
+Then just set the state
+
+``` C#
+// For example, set the default state when cliet joins
+Ep.Server.ClientJoined += peer =>
+{
+    // Set the state
+    peer.State.Set(new MyPlayerState());
+
+    // Modify the state
+    peer.State.Get<MyPlayerState>().Username = "Guest";
+};
+```
