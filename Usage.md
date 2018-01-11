@@ -75,3 +75,53 @@ Ep.Client.SetHandler(0, message =>
     var health = message.Reader.ReadInt32();
 });
 ```
+
+### Typesafe messages / packets
+
+In case you don't like to push stuff to network readers/writers, and if you want more type-safety, you can send instances of classes that implement `INetSerializable` interface.
+
+Here's an example of implementation
+
+``` C#
+using SpaceApple.NetworkingCore;
+
+public class RegisterPacket : INetSerializable
+{
+    public string Username;
+    public string Password;
+
+    public void Serialize(NetWriter writer)
+    {
+        writer.Write(Username);
+        writer.Write(Password);
+    }
+
+    public void Deserialize(NetReader reader)
+    {
+        Username = reader.ReadString();
+        Password = reader.ReadString();
+    }
+}
+```
+
+And you would send a message like this:
+
+``` C#
+// Create the message
+var registerPacket = new RegisterPacket()
+{
+    Username = "Username",
+    Password = "Password"
+};
+
+// Send a message from client
+Ep.Client.Send(5, writer => writer.Write(registerPacket));
+
+// Handle the message on server
+Ep.Server.SetHandler(5, message =>
+{
+    var packet = message.Reader.Deserialize<RegisterPacket>();
+
+    Debug.Log("User is trying to register: " + packet.Username);
+});
+```
