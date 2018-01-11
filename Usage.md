@@ -75,6 +75,3 @@ Ep.Client.SetHandler(0, message =>
     var health = message.Reader.ReadInt32();
 });
 ```
-
-// --------------------------------------------------------
-// Type-safe packets
