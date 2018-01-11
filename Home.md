@@ -2,7 +2,7 @@
 
 ## What is this?
 
-Easy Packets (**EP**) is an Unity asset which makes it a bit more convenient to send and handle messages in your Unet HLAPI applications. I've been using and enjoying it for more than a year and thought that maybe other people would find it useful too.
+Easy Packets (**EP**) is an Unity asset which makes it a bit more convenient to send and handle messages in your Unet HLAPI applications. Unet RPC's make everything ugly and complex, and standard messages lack a lot of convenient functionality, so I made this asset. I've been using it for more than a year, and I can't imagine working with Unet HLAPI without it.
 
 Why would you use it?
  * Can be used as framework/base for building your networked applications
