@@ -17,7 +17,3 @@ Why would you use it?
 
 Under the hood, EP registers a custom binary message handler on client and server, and all of the EP packets are sent as standard Unet HLAPI messages.
 
-## Credits
-
-**Master Server Framework** asset - some of the ideas for this asset were inspired by the MSF
-
