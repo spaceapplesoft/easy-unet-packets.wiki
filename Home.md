@@ -17,9 +17,85 @@ Why would you use it?
 
 Under the hood, EP registers a custom binary message handler on client and server, and all of the EP packets are sent as standard Unet HLAPI messages.
 
-## Usage
+## Setup
 
-Add the using statement
+All you need to do before using EP is to setup the **NetworkManager**. This can be done by calling API methods from overriden **NetworkManager** methods.
+
+You can see how it's done in `SpaceApple/EasyPackets/Scripts/EpNetworkManager.cs` file
+
+``` C#
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using SpaceApple.NetworkingCore;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace SpaceApple.EasyPackets
+{
+    /// <summary>
+    /// Example of a network manager which supports EasyPackets.
+    /// It's pretty much empty and contains only necessary overrides
+    /// </summary>
+    public class EpNetworkManager : NetworkManager
+    {
+        public override void OnServerAddPlayer(NetworkConnection conn, short playerControllerId)
+        {
+            // Leave empty, so that network manager doesn't try to add players automatically
+        }
+
+        #region Client
+
+        public override void OnClientConnect(NetworkConnection conn)
+        {
+            base.OnClientConnect(conn);
+            Ep.Client.OnClientConnected(conn);
+        }
+
+        public override void OnClientDisconnect(NetworkConnection conn)
+        {
+            base.OnClientDisconnect(conn);
+            Ep.Client.OnClientDisconnected(conn);
+        }
+
+        #endregion
+
+        #region Server
+
+        public override void OnServerConnect(NetworkConnection conn)
+        {
+            base.OnServerConnect(conn);
+            Ep.Server.OnServerConnect(conn);
+        }
+
+        public override void OnServerDisconnect(NetworkConnection conn)
+        {
+            base.OnServerDisconnect(conn);
+            Ep.Server.OnServerDisconnect(conn);
+        }
+
+        public override void OnStartServer()
+        {
+            base.OnStartServer();
+            Ep.Server.OnStartServer();
+        }
+
+        public override void OnStopServer()
+        {
+            base.OnStopServer();
+            Ep.Server.OnStopServer();
+        }
+
+        #endregion
+    }
+}
+
+
+```
+
+## API
+
+All the code is located at `SpaceApple.EasyPackets` namespace
 
 ``` C#
 using SpaceApple.EasyPackets;
