@@ -24,4 +24,4 @@ Player can use this coins in the shop, to buy "Cubes". This is done by sending r
 
 These cubes are saved as `SyncVar`'s, so they are lost when player dies.
 
-If you want more specific examples - feel free to send me an e-mail ;)
+**If you want more specific examples - feel free to send me an e-mail ;)**
