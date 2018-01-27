@@ -161,7 +161,7 @@ Ep.Server.SetHandler(opCode, handler)
 Ep.Server.SetHandler(0, (message) => {});
 ```
 
-## Examples
+## API Examples
 
 ### Sending and handling messages
 
