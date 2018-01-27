@@ -23,76 +23,6 @@ All you need to do before using EP is to setup the **NetworkManager**. This can 
 
 You can see how it's done in `SpaceApple/EasyPackets/Scripts/EpNetworkManager.cs` file
 
-``` C#
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using SpaceApple.NetworkingCore;
-using UnityEngine;
-using UnityEngine.Networking;
-
-namespace SpaceApple.EasyPackets
-{
-    /// <summary>
-    /// Example of a network manager which supports EasyPackets.
-    /// It's pretty much empty and contains only necessary overrides
-    /// </summary>
-    public class EpNetworkManager : NetworkManager
-    {
-        public override void OnServerAddPlayer(NetworkConnection conn, short playerControllerId)
-        {
-            // Leave empty, so that network manager doesn't try to add players automatically
-        }
-
-        #region Client
-
-        public override void OnClientConnect(NetworkConnection conn)
-        {
-            base.OnClientConnect(conn);
-            Ep.Client.OnClientConnected(conn);
-        }
-
-        public override void OnClientDisconnect(NetworkConnection conn)
-        {
-            base.OnClientDisconnect(conn);
-            Ep.Client.OnClientDisconnected(conn);
-        }
-
-        #endregion
-
-        #region Server
-
-        public override void OnServerConnect(NetworkConnection conn)
-        {
-            base.OnServerConnect(conn);
-            Ep.Server.OnServerConnect(conn);
-        }
-
-        public override void OnServerDisconnect(NetworkConnection conn)
-        {
-            base.OnServerDisconnect(conn);
-            Ep.Server.OnServerDisconnect(conn);
-        }
-
-        public override void OnStartServer()
-        {
-            base.OnStartServer();
-            Ep.Server.OnStartServer();
-        }
-
-        public override void OnStopServer()
-        {
-            base.OnStopServer();
-            Ep.Server.OnStopServer();
-        }
-
-        #endregion
-    }
-}
-
-
-```
-
 ## API
 
 All the code is located at `SpaceApple.EasyPackets` namespace
@@ -105,4 +35,24 @@ Because both client and server code is written within the same application, for 
 
 * `Ep.Client` - should be used *on the client*. For example, if you want to send a message from client to server, use `Ep.Client.Send()`, which would translate to something like "Easy Packets Client Sends a message to..."
 * `Ep.Server` - used *on the server*.
+
+## Optimize channels
+
+In most cases, we don't care if our messages are sequenced - we only want them to be reliable, and this improves the performance.
+
+By default, NetworkManager comes with 2 channels `Reliable Sequenced` and `Unreliable`, so we can add a new one, **Reliable** (please note newly created channel ID):
+
+![](https://i.imgur.com/VPegFun.png)
+
+#### Change the default channel
+
+Open `SpaceApple/EasyPackets/Scripts/Ep.cs` and set the channel to be used:
+
+``` C#
+/// <summary>
+/// Change this value, if you want messages to be sent to another channel by default
+/// </summary>
+public const int DefaultChannel = 2;
+```
+
 
