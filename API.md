@@ -1,3 +1,14 @@
+## Server API
+
+* `Ep.Server.IsServerRunning` - true, if server is running
+* `Ep.Server.Peers` - dictionary of peers, connected to server. **Key** - peer id
+* `Ep.Server.PeersByConnection` - dictionary of peers, connected to server. **Key** - UNET connection id
+* `Ep.Server.GetPeer((int)peerId)` - retrieves a peer by peer id
+* `Ep.Server.GetPeer((NetworkConnection)) connection` - retrieves a peer by UNET connection
+* (event) `Ep.Server.Started` - invoked when server starts
+* (event) `Ep.Server.ClientJoined` - invoked when client joins the server
+* (event) `Ep.Server.ClientLeft` - invoked when client leaves the server
+
 ## Messaging API
 
 Messaging API is the core of the EasyPackets asset - through it, you can easily send messages, handle and respond to them.
