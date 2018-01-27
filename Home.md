@@ -2,9 +2,11 @@
 
 1. [What is this?](#what-is-this)
 1. [Setup?](#setup)
-1. [Setup?](#setup)
-1. [Setup?](#setup)
-1. [Setup?](#setup)
+1. [API](#api)
+1. [API Examples](#api-examples)
+1. [Peer State](#peer-state)
+1. [Example Game](#example-game)
+1. [Optimize Channels](#optimize-channels)
 
 ## What is this?
 
