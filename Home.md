@@ -36,7 +36,7 @@ Because both client and server code is written within the same application, for 
 * `Ep.Client` - should be used *on the client*. For example, if you want to send a message from client to server, use `Ep.Client.Send()`, which would translate to something like "Easy Packets Client Sends a message to..."
 * `Ep.Server` - used *on the server*.
 
-## Optimize channels
+## Optimize Channels
 
 In most cases, we don't care if our messages are sequenced - we only want them to be reliable, and this improves the performance.
 
