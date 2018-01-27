@@ -1,13 +1,24 @@
 ## Server API
 
+* (event) `Ep.Server.Started` - invoked when server starts
+* (event) `Ep.Server.ClientJoined` - invoked when client joins the server
+* (event) `Ep.Server.ClientLeft` - invoked when client leaves the server
 * `Ep.Server.IsServerRunning` - true, if server is running
 * `Ep.Server.Peers` - dictionary of peers, connected to server. **Key** - peer id
 * `Ep.Server.PeersByConnection` - dictionary of peers, connected to server. **Key** - UNET connection id
 * `Ep.Server.GetPeer((int)peerId)` - retrieves a peer by peer id
 * `Ep.Server.GetPeer((NetworkConnection)) connection` - retrieves a peer by UNET connection
-* (event) `Ep.Server.Started` - invoked when server starts
-* (event) `Ep.Server.ClientJoined` - invoked when client joins the server
-* (event) `Ep.Server.ClientLeft` - invoked when client leaves the server
+* `Ep.Server.SetHandler(opCode, handler) ` - sets a handler for messages with given opCode
+* `Ep.Server.RemoveHandler(opCode, (optional)handler)` - removes a handler. If handler is provided via parameters, it will only remove it if it's the exact same handler
+
+## Client API
+
+* (event) `Ep.Client.Connected` - invoked on client, when it connects to server
+* (event) `Ep.Client.Disconnected` - invoked on client, when it disconnects from server
+* `Ep.Client.Send(opCode, ...)` - sends a message to server (look bellow for explanations and examples)
+* `Ep.Client.SetHandler(opCode, handler)` - sets a handler for messages with given opCode
+* `Ep.Client.RemoveHandler(opCode, (optional) handler)` - removes a handler. If handler is provided via parameters, it will only remove it if it's the exact same handler
+* `Ep.Client.DoWhenConnected(callback)` - Invokes a callback when connection to server is established, or instantly, if already connected
 
 ## Messaging API
 
