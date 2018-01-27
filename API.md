@@ -1,7 +1,7 @@
 ## Handle Messages
 
 * **opCode** - any number, by which we can choose what kind of message to handle
-* **handler** - method/function/action,  
+* **handler** - method/function, called when a message is received 
 
 #### On Client
 
@@ -25,6 +25,9 @@ Ep.Server.SetHandler(0, (message) => {});
 
 ## Send Messages
 
+* **opCode** - any number, by which we can choose what kind of message to handle
+* **responseHandler** - method/function, called when a message is received 
+
 #### From client to server
 
 ``` C#
@@ -35,12 +38,45 @@ Ep.Client.Send((short) opCode, writeMethod, channel);
 Ep.Client.Send((short) opCode, INetSerializable);
 Ep.Client.Send((short) opCode, INetSerializable, channel);
 
+// Example
+Ep.Client.Send(10, w => {w.Write(10);});
+
 // ------------------------------------------------------
 // With response
 Ep.Client.Send((short) opCode, writeMethod, responseHandler);
 Ep.Client.Send((short) opCode, writeMethod, responseHandler , channel);
 Ep.Client.Send((short) opCode, INetSerializable, responseHandler);
 Ep.Client.Send((short) opCode, INetSerializable, responseHandler, channel);
-```
+
+// Example
+Ep.Client.Send(10, w => {}, response => {});
+
+``` 
 
 #### From server to client
+
+Messages from server to client are sent directly to connected client (peer)
+
+``` C#
+
+// ------------------------------------------------------
+// Without requesting a response
+peer.Send((short) opCode, writeMethod);
+peer.Send((short) opCode, writeMethod, channel);
+peer.Send((short) opCode, INetSerializable);
+peer.Send((short) opCode, INetSerializable, channel);
+
+// Example
+peer.Send(10, w => {w.Write(10);});
+
+// ------------------------------------------------------
+// With response
+peer.Send((short) opCode, writeMethod, responseHandler);
+peer.Send((short) opCode, writeMethod, responseHandler , channel);
+peer.Send((short) opCode, INetSerializable, responseHandler);
+peer.Send((short) opCode, INetSerializable, responseHandler, channel);
+
+// Example
+peer.Send(10, w => {}, response => {});
+
+```
