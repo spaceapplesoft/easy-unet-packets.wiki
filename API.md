@@ -11,6 +11,22 @@
 * `Ep.Server.SetHandler(opCode, handler) ` - sets a handler for messages with given opCode
 * `Ep.Server.RemoveHandler(opCode, (optional)handler)` - removes a handler. If handler is provided via parameters, it will only remove it if it's the exact same handler
 
+#### Server Peers
+
+Clients connected to the server are referred to as *peers*.
+
+* (event) `peer.Disconnected` - invoked, when peer disconnects from server
+* `peer.Connection` - UNET connection (`NetworkConnection`) of this peer
+* `peer.State` - state object of the peer (you'll find examples below)
+  * `peer.State.Set((string) key, (object) value)` - saves an object in peer state
+  * `peer.State.Get((string) key, (optional) (object) defaultvalue)` - returns an object from peer state
+  * `peer.State.Get<Type>((string) key, (optional) (object) defaultvalue)` - returns an object from peer state, and casts it to a given type
+  * `peer.State.Set(extension)` - saves a state object without any key (stored by `Type`)
+  * `peer.State.Get<Type>()` - returns a state object of the specific type (must be first set by the above method)
+  * `peer.State.Has<Type>` - checks if state object is saved by type
+  * `peer.State.Has(string key)` - checks if state object of a given key is saved
+* `peer.Send(opCode, ...)` - sends a message from server to this peer.
+
 ## Client API
 
 * (event) `Ep.Client.Connected` - invoked on client, when it connects to server
