@@ -36,7 +36,7 @@ Because both client and server code is written within the same application, for 
 * `Ep.Client` - should be used *on the client*. For example, if you want to send a message from client to server, use `Ep.Client.Send()`, which would translate to something like "Easy Packets Client Sends a message to..."
 * `Ep.Server` - used *on the server*.
 
-## Server API
+### Server API
 
 * (event) `Ep.Server.Started` - invoked when server starts
 * (event) `Ep.Server.ClientJoined` - invoked when client joins the server
@@ -65,7 +65,7 @@ Clients connected to the server are referred to as *peers*.
   * `peer.State.Has(string key)` - checks if state object of a given key is saved
 * `peer.Send(opCode, ...)` - sends a message from server to this peer.
 
-## Client API
+### Client API
 
 * (event) `Ep.Client.Connected` - invoked on client, when it connects to server
 * (event) `Ep.Client.Disconnected` - invoked on client, when it disconnects from server
@@ -74,7 +74,7 @@ Clients connected to the server are referred to as *peers*.
 * `Ep.Client.RemoveHandler(opCode, (optional) handler)` - removes a handler. If handler is provided via parameters, it will only remove it if it's the exact same handler
 * `Ep.Client.DoWhenConnected(callback)` - Invokes a callback when connection to server is established, or instantly, if already connected
 
-## Messaging API
+### Messaging API
 
 Messaging API is the core of the EasyPackets asset - through it, you can easily send messages, handle and respond to them.
 
