@@ -16,7 +16,7 @@ By default, NetworkManager comes with 2 channels `Reliable Sequenced` and `Unrel
 
 ![](https://i.imgur.com/VPegFun.png)
 
-#### Enter the channel ID (if it's not #2)
+#### Enter the channe
 
 Open `SpaceApple/EasyPackets/Scripts/Ep.cs` and set the channel to be used:
 
