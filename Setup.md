@@ -8,7 +8,7 @@ This can be done in 2-3 steps
 
 You can see how it's done in `SpaceApple/EasyPackets/Scripts/EpNetworkManager.cs` file
 
-### (Optional) Step 2. Add additional channel
+### Step 2. (Optional) Add additional channel
 
 In most cases, we don't care if our messages are sequenced - we only want them to be reliable, and this improves the performance.
 
