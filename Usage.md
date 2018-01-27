@@ -1,6 +1,6 @@
-## Sending and handling messages
+### Sending and handling messages
 
-### From Client to Server
+#### From Client to Server
 
 Sending a simple message
 
@@ -36,7 +36,7 @@ Ep.Server.SetHandler(1, message =>
 });
 ```
 
-### From Server To Client
+#### From Server To Client
 
 There can be many players connected to a server, so you'll need to send messages to them directly. Each player is represented by `EpPeer` instance, which has necessary `Send` methods to send messages to them.
 
@@ -63,7 +63,7 @@ Ep.Client.SetHandler(0, message =>
 });
 ```
 
-### Typesafe messages / packets
+#### Typesafe messages / packets
 
 In case you don't like to push stuff to network readers/writers, and if you want more type-safety, you can send instances of classes that implement `INetSerializable` interface.
 
@@ -117,7 +117,7 @@ Ep.Server.SetHandler(5, message =>
 
 When server receives all kinds of messages, sooner or later, you'll need to change or save the state of the peer - for example, when a player picks a username, it's good to be able to save it and use it when you want to spawn a client.
 
-#### Simple string-key'ed property
+Simple string-key'ed property
 
 ``` C#
 // Handle a message from client
