@@ -9,4 +9,4 @@ In this example, you will see how standard UNet functionality is used together w
 
 1. Open the scene `EasyPackets.Example`
 2. Run it
-3.
+3. (To add more clients, make)
