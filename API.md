@@ -1,29 +1,8 @@
-## Handle Messages
+## Messaging API
 
-* **opCode** - any number, by which we can choose what kind of message to handle
-* **handler** - method/function, called when a message is received 
+Messaging API is the core of the EasyPackets asset - through it, you can easily send messages, handle and respond to them.
 
-#### On Client
-
-``` C#
-// Set handler
-Ep.Client.SetHandler(opCode, handler)
-
-// Example
-Ep.Client.SetHandler(0, (message) => {});
-```
-
-#### On Server
-
-``` C#
-// Set handler
-Ep.Server.SetHandler(opCode, handler)
-
-// Example
-Ep.Server.SetHandler(0, (message) => {});
-```
-
-## Send Messages
+### Send Messages
 
 * **opCode** - any number, by which we can choose what kind of message to handle
 * **responseHandler** - method/function, called when a message is received 
@@ -79,4 +58,29 @@ peer.Send((short) opCode, INetSerializable, responseHandler, channel);
 // Example
 peer.Send(10, w => {}, response => {});
 
+```
+
+### Handle Messages
+
+* **opCode** - any number, by which we can choose what kind of message to handle
+* **handler** - method/function, called when a message is received 
+
+#### On Client
+
+``` C#
+// Set handler
+Ep.Client.SetHandler(opCode, handler)
+
+// Example
+Ep.Client.SetHandler(0, (message) => {});
+```
+
+#### On Server
+
+``` C#
+// Set handler
+Ep.Server.SetHandler(opCode, handler)
+
+// Example
+Ep.Server.SetHandler(0, (message) => {});
 ```
