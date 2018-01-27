@@ -1,5 +1,11 @@
 # Easy Unet Packets
 
+1. [What is this?](#what-is-this)
+1. [Setup?](#setup)
+1. [Setup?](#setup)
+1. [Setup?](#setup)
+1. [Setup?](#setup)
+
 ## What is this?
 
 Easy Packets (**EP**) is an Unity asset which makes it more convenient to send and handle messages in your Unet HLAPI applications. Unet RPC's make everything ugly and complex, and standard messages lack a lot of convenient functionality, which is why I made this asset. I've been using it for more than a year, and I can't imagine working with Unet HLAPI without it.
