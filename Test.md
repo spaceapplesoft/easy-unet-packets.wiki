@@ -25,6 +25,8 @@ To run the server, two additional command line arguments are needed:
 For example:
 `./WebService.exe -port 8080 -selfies C:\Work\Therapyu\vr-inner-child-unity\selfies\`
 
+These args can be added either when launching through command line, or when launching through a shortcut (by editing target)
+
 ⚠️ If path contains spaces, wrap it with quotation marks
 
 ⚠️ If you run the web client development server (`npm run dev`), it will probably occupy port `8080`. In that case, change the port to something else
