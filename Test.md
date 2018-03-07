@@ -1,14 +1,22 @@
 ## Working with WEB client 
 
-Development:
+#### Development:
 * `npm init` - to download dependencies
 * `npm run dev` - to run the development server 
 ⚠️ By default, dev server runs on the port 8080. It might be in conflict with InnerChild server, in which case - change the port of inner child web service to 8070 or something different
 
-Building:
+#### Build:
 * `npm build` - it will create distribution files in `./dist` folder.
 
-### Running the server
+#### Moving built files to server source:
+
+Files from `dist` folder will need to be moved to server source as embedded files, into `Content` folder.
+
+⚠️ Don't forget to mark files as **Embedded Resources**: Select files, and hit `Properties > Advanced > Build Action > Embedded Resource`. **All files** under `Content` directory need to be changed, not just `index.html`.
+
+![](https://i.imgur.com/sbV9VNC.png)
+
+## Running the server
 
 To run the server, two additional command line arguments are needed:
 * `-port` - port, through which the web client will be served
