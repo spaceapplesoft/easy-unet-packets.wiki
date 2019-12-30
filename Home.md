@@ -1,3 +1,6 @@
+:fire: **Warning: Unity's UNET has been deprecated, so I rewrote this asset to work with Mirror (which is better then UNET ever was):**
+https://assetstore.unity.com/packages/tools/network/mirror-129321
+
 # Easy Unet Packets
 
 1. [What is this?](#what-is-this)
@@ -7,6 +10,9 @@
 1. [Peer State](#peer-state)
 1. [Example Game](#example-game)
 1. [Optimize Channels](#optimize-channels)
+
+:fire: **Warning: Unity's UNET has been deprecated, so I rewrote this asset to work with Mirror (which is better then UNET ever was):**
+https://assetstore.unity.com/packages/tools/network/mirror-129321
 
 ## What is this?
 
