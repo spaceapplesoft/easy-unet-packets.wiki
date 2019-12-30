@@ -1,7 +1,7 @@
 :fire: **Warning: Unity's UNET has been deprecated, so I rewrote this asset to work with Mirror (which is better then UNET ever was):**
 https://assetstore.unity.com/packages/tools/network/mirror-129321
 
-# Easy Unet Packets
+# Easy Unet/Mirror Packets
 
 1. [What is this?](#what-is-this)
 1. [Setup](#setup)
@@ -35,7 +35,7 @@ Under the hood, EP registers a custom binary message handler on client and serve
 
 ## Setup
 
-:fire: **Warning: Because asset was rewritten to support Mirror instead of UNET, you'll need to import mirror asset first: **
+:fire: **Warning: Because asset was rewritten to support Mirror instead of UNET, you'll need to import mirror asset first** 
 https://assetstore.unity.com/packages/tools/network/mirror-129321
 
 All you need to do before using EP is to setup the **NetworkManager**. This can be done by calling API methods from overriden **NetworkManager** methods.
@@ -62,9 +62,9 @@ Because both client and server code is written within the same application, for 
 * (event) `Ep.Server.ClientLeft` - invoked when client leaves the server
 * `Ep.Server.IsServerRunning` - true, if server is running
 * `Ep.Server.Peers` - dictionary of peers, connected to server. **Key** - peer id
-* `Ep.Server.PeersByConnection` - dictionary of peers, connected to server. **Key** - UNET connection id
+* `Ep.Server.PeersByConnection` - dictionary of peers, connected to server. **Key** - UNET/Mirror connection id
 * `Ep.Server.GetPeer((int)peerId)` - retrieves a peer by peer id
-* `Ep.Server.GetPeer((NetworkConnection)) connection` - retrieves a peer by UNET connection
+* `Ep.Server.GetPeer((NetworkConnection)) connection` - retrieves a peer by UNET/Mirror connection
 * `Ep.Server.SetHandler(opCode, handler) ` - sets a handler for messages with given opCode
 * `Ep.Server.RemoveHandler(opCode, (optional)handler)` - removes a handler. If handler is provided via parameters, it will only remove it if it's the exact same handler
 
@@ -73,7 +73,7 @@ Because both client and server code is written within the same application, for 
 Clients connected to the server are referred to as *peers*.
 
 * (event) `peer.Disconnected` - invoked, when peer disconnects from server
-* `peer.Connection` - UNET connection (`NetworkConnection`) of this peer
+* `peer.Connection` - `NetworkConnection` of this peer
 * `peer.State` - state object of the peer (you'll find examples below)
   * `peer.State.Set((string) key, (object) value)` - saves an object in peer state
   * `peer.State.Get((string) key, (optional) (object) defaultvalue)` - returns an object from peer state
@@ -371,7 +371,7 @@ Ep.Server.ClientJoined += peer =>
 
 EasyPackets usage example is located at `SpaceApple/EasyPackets.Example`
 
-In this example, you will see how standard UNet functionality is used together with **EP**
+In this example, you will see how standard UNet/Mirror functionality is used together with **EP**
 
 #### How to run it
 
