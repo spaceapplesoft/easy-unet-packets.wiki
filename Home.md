@@ -35,6 +35,9 @@ Under the hood, EP registers a custom binary message handler on client and serve
 
 ## Setup
 
+:fire: **Warning: Because asset was rewritten to support Mirror instead of UNET, you'll need to import mirror asset first: **
+https://assetstore.unity.com/packages/tools/network/mirror-129321
+
 All you need to do before using EP is to setup the **NetworkManager**. This can be done by calling API methods from overriden **NetworkManager** methods.
 
 You can see how it's done in `SpaceApple/EasyPackets/Scripts/EpNetworkManager.cs` file
